@@ -1,0 +1,10 @@
+{
+  "name": "ai-pdf-creator",
+  "version": "1.0.0",
+  "description": "AI-powered PDF document creator using Claude AI and Netlify Functions",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
+    "@netlify/functions": "^3.1.10"
+  }
+}

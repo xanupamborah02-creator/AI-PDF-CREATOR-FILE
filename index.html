@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI PDF Creator – Generate Professional PDFs Instantly</title>
+  <meta name="description" content="Create professional PDF documents in seconds using AI. Enter any topic, generate rich content powered by Claude AI, and download a polished PDF instantly." />
+  <meta name="keywords" content="AI PDF creator, PDF generator, AI document creator, PDF maker, AI writing tool" />
+  <meta property="og:title" content="AI PDF Creator – Generate Professional PDFs Instantly" />
+  <meta property="og:description" content="Enter any topic and let AI write a professional document, then download it as a PDF in one click." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+3To5Hop87hIqEpOf8w9XtrikMLw/4QDJ67ByKA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.__html2pdfLoaded = true;" onerror="window.__html2pdfLoaded = false;"></script>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --surface2: #1c1c27;
+      --border: #2a2a3a;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --success: #34d399;
+      --error: #f87171;
+      --radius: 14px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.6);
+      --glow: 0 0 40px rgba(124,106,247,0.15);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f4fb;
+      --surface: #ffffff;
+      --surface2: #eeeef8;
+      --border: #dddde8;
+      --text: #111120;
+      --muted: #6666aa;
+      --shadow: 0 8px 40px rgba(0,0,0,0.1);
+      --glow: 0 0 40px rgba(124,106,247,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Layout ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Header / Nav ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    [data-theme="light"] header { background: rgba(244,244,251,0.85); }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 700; text-decoration: none; color: var(--text);
+    }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: grid; place-items: center; font-size: 1rem;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 8px;
+      color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+    .theme-btn {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer;
+      color: var(--muted); font-size: 1rem; transition: all 0.2s;
+      display: flex; align-items: center;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 8px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: all 0.3s;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60%; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(124,106,247,0.12); border: 1px solid rgba(124,106,247,0.3);
+      border-radius: 99px; padding: 6px 16px; font-size: 0.8rem;
+      color: var(--accent2); font-weight: 500; margin-bottom: 28px;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--muted); max-width: 520px;
+      margin: 0 auto 40px; line-height: 1.7;
+    }
+
+    /* ── Generator Card ── */
+    #generator {
+      max-width: 760px; margin: 0 auto 100px;
+      padding: 0 24px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      box-shadow: var(--shadow), var(--glow);
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px;
+    }
+
+    .input-wrap { position: relative; margin-bottom: 20px; }
+    .input-wrap label {
+      display: block; font-size: 0.875rem; font-weight: 500;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .topic-input {
+      width: 100%; padding: 14px 18px;
+      background: var(--surface2); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 1rem;
+      font-family: inherit; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .topic-input::placeholder { color: var(--muted); }
+    .topic-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,247,0.15);
+    }
+    .char-count {
+      position: absolute; right: 14px; bottom: 14px;
+      font-size: 0.75rem; color: var(--muted);
+    }
+
+    .options-row {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .option-select {
+      flex: 1; min-width: 140px; padding: 10px 14px;
+      background: var(--surface2); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 0.875rem;
+      font-family: inherit; outline: none; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .option-select:focus { border-color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-size: 0.9rem;
+      font-weight: 600; font-family: inherit; cursor: pointer;
+      border: none; transition: all 0.2s; text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6d5ddb);
+      color: #fff; width: 100%;
+      justify-content: center; font-size: 1rem; padding: 15px;
+      box-shadow: 0 4px 20px rgba(124,106,247,0.35);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(124,106,247,0.5);
+    }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--surface2); border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff; box-shadow: 0 4px 16px rgba(5,150,105,0.3);
+    }
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(5,150,105,0.45);
+    }
+    .btn-success:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    /* ── Loading ── */
+    .loading-state {
+      display: none; flex-direction: column; align-items: center;
+      gap: 16px; padding: 32px 0;
+    }
+    .loading-state.active { display: flex; }
+
+    .spinner {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+    .loading-dots {
+      display: flex; gap: 6px;
+    }
+    .loading-dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); animation: bounce 1.2s infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    .loading-text { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── Result Section ── */
+    .result-section { display: none; margin-top: 28px; }
+    .result-section.active { display: block; }
+
+    .result-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .result-title { font-size: 0.875rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .result-actions { display: flex; gap: 8px; }
+
+    .result-content {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px;
+      max-height: 420px; overflow-y: auto;
+      font-size: 0.9rem; line-height: 1.8; color: var(--text);
+      white-space: pre-wrap; word-wrap: break-word;
+    }
+    .result-content h2 {
+      font-size: 1.1rem; font-weight: 700; color: var(--accent2);
+      margin: 16px 0 8px;
+    }
+    .result-content h3 {
+      font-size: 0.95rem; font-weight: 600; margin: 12px 0 6px;
+    }
+    .result-content ul { padding-left: 20px; }
+    .result-content li { margin: 4px 0; }
+
+    .download-row {
+      display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .download-row .btn { flex: 1; justify-content: center; min-width: 160px; }
+
+    /* ── Translate ── */
+    .translate-block {
+      display: none; margin-top: 24px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .translate-block.active { display: block; }
+    .translate-row {
+      display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .translate-row .option-select { flex: 1; min-width: 160px; }
+    .translate-row .btn { flex-shrink: 0; min-width: 180px; justify-content: center; }
+    .translated-content {
+      display: none; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px; margin-bottom: 16px;
+      max-height: 420px; overflow-y: auto;
+      font-size: 0.9rem; line-height: 1.8; color: var(--text);
+      white-space: pre-wrap; word-wrap: break-word;
+    }
+    .translated-content.active { display: block; }
+    .translated-content h2 { font-size: 1.1rem; font-weight: 700; color: var(--accent3); margin: 16px 0 8px; }
+    .translated-content h3 { font-size: 0.95rem; font-weight: 600; margin: 12px 0 6px; }
+    .translated-content ul { padding-left: 20px; }
+    .translated-content li { margin: 4px 0; }
+    .translate-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .translate-actions { display: none; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .translate-actions.active { display: flex; }
+    .translate-actions .btn { flex: 1; justify-content: center; min-width: 160px; }
+    .translate-loading {
+      display: none; align-items: center; gap: 10px;
+      padding: 14px 0; color: var(--muted); font-size: 0.875rem;
+    }
+    .translate-loading.active { display: flex; }
+    .spinner-sm {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2.5px solid var(--border); border-top-color: var(--accent3);
+      animation: spin 0.8s linear infinite; flex-shrink: 0;
+    }
+    .progress-bar-wrap {
+      width: 100%; height: 4px; background: var(--border);
+      border-radius: 99px; overflow: hidden; margin-top: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent3));
+      border-radius: 99px; transition: width 0.3s ease;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.875rem; font-weight: 500;
+      box-shadow: var(--shadow); transform: translateY(80px); opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-color: var(--success); }
+    .toast.error { border-color: var(--error); }
+    .toast-icon { font-size: 1.1rem; }
+
+    /* ── Features ── */
+    #features { padding: 80px 0; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-label {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      color: var(--accent2); text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800;
+      letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 12px; margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(124,106,247,0.2), rgba(56,189,248,0.1));
+      border: 1px solid rgba(124,106,247,0.25);
+      display: grid; place-items: center; font-size: 1.3rem;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── How It Works ── */
+    #how-it-works { padding: 80px 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .steps { display: flex; flex-direction: column; gap: 0; max-width: 640px; margin: 0 auto; }
+    .step {
+      display: flex; gap: 20px; padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), #6d5ddb);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; color: #fff;
+    }
+    .step-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-body p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── Pricing ── */
+    #pricing { padding: 80px 0; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; max-width: 900px; margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 4px;
+      position: relative; transition: border-color 0.3s, transform 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.popular {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .popular-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), #6d5ddb);
+      color: #fff; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 99px; white-space: nowrap;
+    }
+    .plan-name { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .plan-price {
+      font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+    .plan-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .plan-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; }
+    .plan-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.875rem;
+    }
+    .plan-features li::before { content: '✓'; color: var(--success); font-weight: 700; }
+    .plan-features li.off { color: var(--muted); }
+    .plan-features li.off::before { content: '✕'; color: var(--muted); }
+    .btn-plan {
+      width: 100%; justify-content: center; padding: 13px;
+    }
+
+    /* ── FAQ ── */
+    #faq { padding: 80px 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; background: none; border: none;
+      color: var(--text); font-size: 0.95rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-align: left; gap: 16px;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--accent2); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--surface2); display: grid; place-items: center;
+      font-size: 1rem; transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(124,106,247,0.2); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 18px; }
+    .faq-answer p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── Contact ── */
+    #contact { padding: 80px 0; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 900px; margin: 0 auto;
+    }
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .contact-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .contact-badges { display: flex; flex-direction: column; gap: 12px; }
+    .contact-badge {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px; font-size: 0.875rem;
+    }
+    .contact-badge-icon { font-size: 1.2rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-field input, .form-field textarea {
+      width: 100%; padding: 12px 16px;
+      background: var(--surface2); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 0.9rem;
+      font-family: inherit; outline: none; resize: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
+    .form-field input:focus, .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,247,0.12);
+    }
+    .form-field textarea { height: 120px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+    .footer-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 32px; margin-bottom: 40px;
+    }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); max-width: 240px; margin-top: 10px; }
+    .footer-links-group h4 { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .footer-links-group a {
+      display: block; font-size: 0.875rem; color: var(--muted);
+      text-decoration: none; padding: 4px 0; transition: color 0.2s;
+    }
+    .footer-links-group a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ── Animations ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--bg); padding: 24px; gap: 4px; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 16px; border-radius: 10px; font-size: 1rem; }
+      .hamburger { display: flex; }
+      .hero { padding: 72px 0 56px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .result-actions { flex-wrap: wrap; }
+      .download-row { flex-direction: column; }
+      .download-row .btn { flex: none; }
+      .translate-row { flex-direction: column; }
+      .translate-row .btn { width: 100%; }
+      .translate-actions { flex-direction: column; }
+      .translate-actions .btn { flex: none; }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      .options-row { flex-direction: column; }
+    }
+
+    /* ── Hidden PDF template ── */
+    #pdf-template {
+      display: none;
+      font-family: Georgia, 'Times New Roman', serif;
+      max-width: 800px; margin: 0 auto; padding: 48px;
+      color: #111; background: #fff; line-height: 1.8;
+    }
+    #pdf-template h1 { font-size: 1.8rem; margin-bottom: 8px; color: #1a1a2e; border-bottom: 2px solid #7c6af7; padding-bottom: 10px; }
+    #pdf-template .pdf-meta { font-size: 0.8rem; color: #888; margin-bottom: 28px; }
+    #pdf-template h2 { font-size: 1.2rem; color: #2d2d6b; margin: 22px 0 8px; }
+    #pdf-template h3 { font-size: 1rem; color: #3a3a7a; margin: 16px 0 6px; }
+    #pdf-template p { margin-bottom: 10px; font-size: 0.95rem; }
+    #pdf-template ul, #pdf-template ol { padding-left: 22px; margin-bottom: 10px; }
+    #pdf-template li { margin-bottom: 4px; font-size: 0.95rem; }
+    #pdf-template .pdf-footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 0.78rem; color: #aaa; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <nav class="container">
+    <a href="#" class="logo">
+      <div class="logo-icon">📄</div>
+      AI PDF Creator
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#generator">Generator</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark/light mode">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span></span> Powered by Claude AI</div>
+    <h1>Turn Any Topic Into a<br><span class="gradient-text">Professional PDF</span></h1>
+    <p>Enter a topic, let AI write a polished, well-structured document, and download it as a PDF — all in seconds.</p>
+    <a href="#generator" class="btn btn-primary" style="display:inline-flex;max-width:220px;margin:0 auto;">
+      ✨ Start Creating Free
+    </a>
+  </div>
+</section>
+
+<!-- ══ GENERATOR ══ -->
+<section id="generator">
+  <div class="card">
+    <p class="card-title">AI Content Generator</p>
+
+    <div class="input-wrap">
+      <label for="topicInput">Document Topic</label>
+      <input
+        type="text"
+        id="topicInput"
+        class="topic-input"
+        placeholder="e.g. The Future of Renewable Energy, Remote Work Best Practices…"
+        maxlength="300"
+        autocomplete="off"
+        spellcheck="true"
+      />
+      <span class="char-count" id="charCount">0 / 300</span>
+    </div>
+
+    <div class="options-row">
+      <select class="option-select" id="toneSelect" aria-label="Document tone">
+        <option value="professional">Professional tone</option>
+        <option value="academic">Academic tone</option>
+        <option value="casual">Casual tone</option>
+        <option value="persuasive">Persuasive tone</option>
+      </select>
+      <select class="option-select" id="lengthSelect" aria-label="Document length">
+        <option value="standard">Standard length (~700 words)</option>
+        <option value="brief">Brief (~350 words)</option>
+        <option value="detailed">Detailed (~1000 words)</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" id="generateBtn" onclick="generateContent()">
+      ✨ Generate with AI
+    </button>
+
+    <!-- Loading -->
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="loading-text" id="loadingText">AI is crafting your document…</p>
+    </div>
+
+    <!-- Result -->
+    <div class="result-section" id="resultSection">
+      <div class="result-header">
+        <span class="result-title">Generated Content</span>
+        <div class="result-actions">
+          <button class="btn btn-secondary" onclick="copyContent()" style="padding:8px 14px;font-size:0.8rem;" id="copyBtn">
+            📋 Copy
+          </button>
+          <button class="btn btn-secondary" onclick="regenerate()" style="padding:8px 14px;font-size:0.8rem;">
+            🔄 Regenerate
+          </button>
+        </div>
+      </div>
+      <div class="result-content" id="resultContent"></div>
+      <div class="download-row">
+        <button class="btn btn-success" id="downloadBtn" onclick="downloadPDF()" disabled>
+          ⬇️ Download PDF
+        </button>
+        <button class="btn btn-secondary" onclick="copyContent()">
+          📋 Copy Text
+        </button>
+      </div>
+      <div class="progress-bar-wrap" id="downloadProgressWrap" style="display:none;">
+        <div class="progress-bar-fill" id="downloadProgressFill"></div>
+      </div>
+
+      <!-- Translate -->
+      <div class="translate-block active" id="translateBlock">
+        <p class="card-title" style="margin-bottom:14px;">🌐 Translate Content</p>
+        <div class="translate-row">
+          <select class="option-select" id="languageSelect" aria-label="Target language">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="assamese">Assamese</option>
+            <option value="bengali">Bengali</option>
+            <option value="spanish">Spanish</option>
+            <option value="french">French</option>
+            <option value="german">German</option>
+            <option value="arabic">Arabic</option>
+          </select>
+          <button class="btn btn-primary" id="translateBtn" onclick="translateContent()" style="background:linear-gradient(135deg, var(--accent3), #0ea5e9);">
+            🌐 Translate Content
+          </button>
+        </div>
+
+        <div class="translate-loading" id="translateLoading">
+          <div class="spinner-sm"></div>
+          <span id="translateLoadingText">Translating your document…</span>
+        </div>
+
+        <div class="translate-meta" id="translateMeta" style="display:none;">
+          <span id="translateMetaLabel">Translated to English</span>
+          <span id="translateCharCount">0 characters</span>
+        </div>
+        <div class="translated-content" id="translatedContent"></div>
+
+        <div class="translate-actions" id="translateActions">
+          <button class="btn btn-secondary" onclick="copyTranslation()" id="copyTranslationBtn">
+            📋 Copy Translation
+          </button>
+          <button class="btn btn-success" onclick="downloadTranslatedPDF()" id="downloadTranslatedBtn">
+            ⬇️ Download Translated PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Everything You Need to<br>Create Amazing PDFs</h2>
+      <p class="section-sub">From AI writing to instant PDF export, we handle every step of the process.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Claude AI Engine</h3>
+        <p>Powered by Anthropic's Claude — one of the most capable AI models for writing structured, accurate, and engaging documents.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Generation</h3>
+        <p>Professional content generated in under 10 seconds. No waiting, no templates to fill in — just type a topic and go.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>One-Click PDF Export</h3>
+        <p>Convert any generated document to a formatted PDF instantly using html2pdf.js — no additional software required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Multiple Tones</h3>
+        <p>Choose professional, academic, casual, or persuasive writing styles to match your specific use case or audience.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Copy to Clipboard</h3>
+        <p>Copy the raw Markdown text in one click — paste it into any editor, email, or document tool you already use.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Privacy-First</h3>
+        <p>Your prompts are sent directly to the AI and never stored. Generated content lives only in your browser session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Simple Process</span>
+      <h2 class="section-title">Three Steps to Your PDF</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Enter Your Topic</h3>
+          <p>Type any subject — a business report, research summary, how-to guide, project proposal, or anything else. Choose your preferred tone and length.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>AI Writes the Content</h3>
+          <p>Claude AI generates a well-structured document with an introduction, detailed sections, key takeaways, and references — all formatted and ready to read.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Download or Copy</h3>
+          <p>Click Download PDF to get a beautifully formatted document, or Copy to grab the text for use in any other tool.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-sub">Start free, upgrade when you need more power.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <p class="plan-name">Starter</p>
+        <div class="plan-price">Free</div>
+        <p class="plan-desc">Perfect for trying it out</p>
+        <ul class="plan-features">
+          <li>5 AI generations / day</li>
+          <li>PDF download</li>
+          <li>Copy to clipboard</li>
+          <li>Standard length only</li>
+          <li class="off">Custom branding</li>
+          <li class="off">Batch generation</li>
+        </ul>
+        <button class="btn btn-secondary btn-plan" onclick="scrollToGenerator()">Get Started Free</button>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <p class="plan-name">Pro</p>
+        <div class="plan-price">$12<span>/mo</span></div>
+        <p class="plan-desc">For professionals & creators</p>
+        <ul class="plan-features">
+          <li>Unlimited generations</li>
+          <li>PDF download</li>
+          <li>Copy to clipboard</li>
+          <li>All length options</li>
+          <li>Custom branding on PDF</li>
+          <li class="off">Batch generation</li>
+        </ul>
+        <button class="btn btn-primary btn-plan" onclick="scrollToGenerator()">Start 7-Day Trial</button>
+      </div>
+      <div class="pricing-card">
+        <p class="plan-name">Team</p>
+        <div class="plan-price">$39<span>/mo</span></div>
+        <p class="plan-desc">For teams and organizations</p>
+        <ul class="plan-features">
+          <li>Unlimited generations</li>
+          <li>PDF download</li>
+          <li>Copy to clipboard</li>
+          <li>All length options</li>
+          <li>Custom branding on PDF</li>
+          <li>Batch generation (up to 50)</li>
+        </ul>
+        <button class="btn btn-secondary btn-plan" onclick="scrollToContact()">Contact Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What AI model powers the content generation?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>AI PDF Creator uses Anthropic's Claude model via the Netlify AI Gateway. Claude is known for producing accurate, well-structured, and readable content across virtually any topic.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Is my data stored or used for training?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>No. Your topic inputs are sent to the AI model to generate a response and are not stored on our servers. Generated content exists only in your browser session and is not retained after you close the tab.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Can I edit the generated content before downloading?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Currently the content is displayed as read-only in the preview. Use the Copy button to paste it into any editor (Google Docs, Word, Notion) for editing, then use another tool to export if needed. Full inline editing is on our roadmap for the Pro plan.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What format does the PDF download in?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>The PDF is generated client-side using html2pdf.js and formatted with proper headings, body text, and a footer. It's A4-sized and suitable for professional use or sharing directly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How many PDFs can I generate?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>The free plan allows up to 5 generations per day. Upgrade to Pro for unlimited generations and additional features like custom branding on the exported PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Does it work on mobile devices?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes — the interface is fully responsive and works on all modern mobile browsers. However, PDF download behavior may vary slightly across mobile browsers and operating systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Questions, feedback, or enterprise enquiries — we'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We're here to help</h3>
+        <p>Whether you have a question about features, pricing, or just want to say hello — our team responds within 24 hours on business days.</p>
+        <div class="contact-badges">
+          <div class="contact-badge">
+            <span class="contact-badge-icon">✉️</span>
+            <span>hello@aipdfcreator.io</span>
+          </div>
+          <div class="contact-badge">
+            <span class="contact-badge-icon">💬</span>
+            <span>Live chat available Mon–Fri, 9am–6pm UTC</span>
+          </div>
+          <div class="contact-badge">
+            <span class="contact-badge-icon">⚡</span>
+            <span>Typical response time: &lt; 4 hours</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+        <div class="form-field">
+          <input type="text" placeholder="Your name" required autocomplete="name" />
+        </div>
+        <div class="form-field">
+          <input type="email" placeholder="Email address" required autocomplete="email" />
+        </div>
+        <div class="form-field">
+          <input type="text" placeholder="Subject" required />
+        </div>
+        <div class="form-field">
+          <textarea placeholder="Your message…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="contactBtn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">📄</div>
+          AI PDF Creator
+        </div>
+        <p>Professional PDF documents powered by Claude AI. Fast, private, and easy to use.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Product</h4>
+        <a href="#generator">Generator</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AI PDF Creator. All rights reserved.</span>
+      <span>Built with ♥ using Claude AI &amp; Netlify</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- Hidden PDF render target -->
+<div id="pdf-template"></div>
+
+<script>
+  // ── Theme ──
+  const themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('theme') || 'dark';
+  applyTheme(saved);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('theme', t);
+  }
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // ── Mobile menu ──
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ── Char count ──
+  const topicInput = document.getElementById('topicInput');
+  const charCount = document.getElementById('charCount');
+  topicInput.addEventListener('input', () => {
+    charCount.textContent = topicInput.value.length + ' / 300';
+  });
+
+  // ── FAQ toggle ──
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── Toast ──
+  let toastTimer;
+  function showToast(msg, type = 'success') {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastIcon').textContent = type === 'success' ? '✅' : '❌';
+    toast.className = 'toast ' + type;
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // ── Generate ──
+  let generatedContent = '';
+  let translatedContent = '';
+  let currentTargetLanguage = '';
+  let generateController = null;
+  let translateController = null;
+  let isGenerating = false;
+  let isTranslating = false;
+  let isDownloading = false;
+
+  async function generateContent() {
+    if (isGenerating) return; // prevent duplicate requests
+    const topic = topicInput.value.trim();
+    if (!topic || topic.length < 3) {
+      showToast('Please enter a topic (at least 3 characters).', 'error');
+      topicInput.focus();
+      return;
+    }
+
+    const generateBtn = document.getElementById('generateBtn');
+    const loadingState = document.getElementById('loadingState');
+    const resultSection = document.getElementById('resultSection');
+    const loadingText = document.getElementById('loadingText');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    isGenerating = true;
+    generateBtn.disabled = true;
+    downloadBtn.disabled = true; // re-disable until new content is fully ready
+    loadingState.classList.add('active');
+    resultSection.classList.remove('active');
+    resetTranslationState();
+
+    const messages = [
+      'AI is crafting your document…',
+      'Structuring sections and headings…',
+      'Adding supporting details…',
+      'Polishing for clarity…',
+    ];
+    let mi = 0;
+    const interval = setInterval(() => {
+      mi = (mi + 1) % messages.length;
+      loadingText.textContent = messages[mi];
+    }, 1800);
+
+    if (generateController) generateController.abort();
+    generateController = new AbortController();
+    const timeoutId = setTimeout(() => generateController.abort(), 45000);
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: generateController.signal,
+        body: JSON.stringify({
+          action: 'generate',
+          topic,
+          tone: document.getElementById('toneSelect').value,
+          length: document.getElementById('lengthSelect').value,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Generation failed. Please try again.');
+      }
+      if (!data.content) {
+        throw new Error('AI returned empty content. Please try again.');
+      }
+
+      generatedContent = data.content;
+      renderContent(generatedContent, 'resultContent');
+      resultSection.classList.add('active');
+      // Only enable download once content is fully generated & rendered
+      downloadBtn.disabled = false;
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Document generated successfully!');
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        showToast('Request timed out. Please try again.', 'error');
+      } else {
+        showToast(err.message || 'Something went wrong. Please try again.', 'error');
+      }
+      downloadBtn.disabled = true;
+    } finally {
+      clearTimeout(timeoutId);
+      clearInterval(interval);
+      generateBtn.disabled = false;
+      loadingState.classList.remove('active');
+      isGenerating = false;
+    }
+  }
+
+  function markdownToHtml(raw) {
+    let html = raw
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/^## (.+)$/gm, '</p><h2>$1</h2><p>')
+      .replace(/^### (.+)$/gm, '</p><h3>$1</h3><p>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/^- (.+)$/gm, '<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br/>');
+    return '<p>' + html + '</p>';
+  }
+
+  function renderContent(raw, targetId) {
+    const el = document.getElementById(targetId);
+    el.innerHTML = markdownToHtml(raw);
+  }
+
+  function regenerate() {
+    document.getElementById('resultSection').classList.remove('active');
+    generateContent();
+  }
+
+  function resetTranslationState() {
+    translatedContent = '';
+    currentTargetLanguage = '';
+    document.getElementById('translatedContent').classList.remove('active');
+    document.getElementById('translatedContent').innerHTML = '';
+    document.getElementById('translateMeta').style.display = 'none';
+    document.getElementById('translateActions').classList.remove('active');
+  }
+
+  // ── Copy (generated content) ──
+  async function copyContent() {
+    if (!generatedContent) return;
+    try {
+      await navigator.clipboard.writeText(generatedContent);
+      const btn = document.getElementById('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      showToast('Copied to clipboard!');
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    } catch {
+      showToast('Could not copy — please select and copy manually.', 'error');
+    }
+  }
+
+  // ── Translate ──
+  async function translateContent() {
+    if (isTranslating) return; // prevent duplicate requests
+    if (!generatedContent) {
+      showToast('Generate a document first before translating.', 'error');
+      return;
+    }
+
+    const translateBtn = document.getElementById('translateBtn');
+    const translateLoading = document.getElementById('translateLoading');
+    const translatedEl = document.getElementById('translatedContent');
+    const translateMeta = document.getElementById('translateMeta');
+    const translateActions = document.getElementById('translateActions');
+    const languageSelect = document.getElementById('languageSelect');
+    const targetLanguage = languageSelect.value;
+
+    isTranslating = true;
+    translateBtn.disabled = true;
+    translateLoading.classList.add('active');
+    translatedEl.classList.remove('active');
+    translateActions.classList.remove('active');
+    translateMeta.style.display = 'none';
+
+    if (translateController) translateController.abort();
+    translateController = new AbortController();
+    const timeoutId = setTimeout(() => translateController.abort(), 45000);
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: translateController.signal,
+        body: JSON.stringify({
+          action: 'translate',
+          content: generatedContent,
+          targetLanguage,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Translation failed. Please try again.');
+      }
+      if (!data.content) {
+        throw new Error('AI returned an empty translation. Please try again.');
+      }
+
+      translatedContent = data.content;
+      currentTargetLanguage = data.targetLanguage || languageSelect.options[languageSelect.selectedIndex].text;
+
+      renderContent(translatedContent, 'translatedContent');
+      translatedEl.classList.add('active');
+      document.getElementById('translateMetaLabel').textContent = 'Translated to ' + currentTargetLanguage;
+      document.getElementById('translateCharCount').textContent = translatedContent.length.toLocaleString() + ' characters';
+      translateMeta.style.display = 'flex';
+      translateActions.classList.add('active');
+      showToast('Translated to ' + currentTargetLanguage + ' successfully!');
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        showToast('Translation timed out. Please try again.', 'error');
+      } else {
+        showToast(err.message || 'Translation failed. Please try again.', 'error');
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      translateBtn.disabled = false;
+      translateLoading.classList.remove('active');
+      isTranslating = false;
+    }
+  }
+
+  async function copyTranslation() {
+    if (!translatedContent) return;
+    try {
+      await navigator.clipboard.writeText(translatedContent);
+      const btn = document.getElementById('copyTranslationBtn');
+      const original = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      showToast('Translation copied to clipboard!');
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    } catch {
+      showToast('Could not copy — please select and copy manually.', 'error');
+    }
+  }
+
+  // ── PDF Download (hardened) ──
+  function withTimeout(promise, ms, timeoutMessage) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(timeoutMessage)), ms);
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+  }
+
+  async function waitForRenderReady() {
+    // Ensure web fonts are loaded and a layout/paint cycle has happened
+    // before html2canvas snapshots the template — this prevents the
+    // "stuck at Preparing PDF…" hang on slower mobile browsers.
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch {}
+    }
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }
+
+  function buildPdfTemplate(title, contentMarkdown) {
+    const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const bodyHtml = markdownToHtml(contentMarkdown);
+    const template = document.getElementById('pdf-template');
+    template.innerHTML = `
+      <h1>${escapeHtml(title)}</h1>
+      <div class="pdf-meta">Generated by AI PDF Creator &bull; ${date}</div>
+      ${bodyHtml}
+      <div class="pdf-footer">Created with AI PDF Creator &bull; aipdfcreator.io &bull; ${date}</div>
+    `;
+    return template;
+  }
+
+  async function generatePdfFromTemplate(template, filename, btn, defaultLabel) {
+    if (typeof window.html2pdf !== 'function') {
+      throw new Error('PDF engine failed to load. Check your connection and try again.');
+    }
+
+    template.style.display = 'block';
+    await waitForRenderReady();
+
+    const opt = {
+      margin: [15, 15, 20, 15],
+      filename,
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, logging: false },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    };
+
+    btn.textContent = '🖨️ Rendering…';
+    showDownloadProgress(30);
+
+    try {
+      await withTimeout(
+        html2pdf().set(opt).from(template).save(),
+        25000,
+        'PDF generation timed out. Please try again.'
+      );
+      showDownloadProgress(100);
+    } finally {
+      template.style.display = 'none';
+      template.innerHTML = '';
+    }
+  }
+
+  function showDownloadProgress(pct) {
+    const wrap = document.getElementById('downloadProgressWrap');
+    const fill = document.getElementById('downloadProgressFill');
+    wrap.style.display = 'block';
+    fill.style.width = pct + '%';
+    if (pct >= 100) {
+      setTimeout(() => { wrap.style.display = 'none'; fill.style.width = '0%'; }, 600);
+    }
+  }
+
+  async function downloadPDF() {
+    if (isDownloading) return; // prevent duplicate requests
+    if (!generatedContent) {
+      showToast('Generate content before downloading.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('downloadBtn');
+    const defaultLabel = '⬇️ Download PDF';
+    isDownloading = true;
+    btn.disabled = true;
+    btn.textContent = '⏳ Preparing PDF…';
+    showDownloadProgress(10);
+
+    const topic = topicInput.value.trim() || 'document';
+
+    try {
+      const template = buildPdfTemplate(topic, generatedContent);
+      await generatePdfFromTemplate(template, sanitizeFilename(topic) + '.pdf', btn, defaultLabel);
+      showToast('PDF downloaded successfully!');
+    } catch (err) {
+      showToast(err.message || 'PDF generation failed. Please try again.', 'error');
+      showDownloadProgress(0);
+      document.getElementById('downloadProgressWrap').style.display = 'none';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = defaultLabel;
+      isDownloading = false;
+    }
+  }
+
+  async function downloadTranslatedPDF() {
+    if (isDownloading) return; // prevent duplicate requests
+    if (!translatedContent) {
+      showToast('Translate content before downloading.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('downloadTranslatedBtn');
+    const defaultLabel = '⬇️ Download Translated PDF';
+    isDownloading = true;
+    btn.disabled = true;
+    btn.textContent = '⏳ Preparing PDF…';
+
+    const topic = topicInput.value.trim() || 'document';
+    const titleSuffix = currentTargetLanguage ? ' (' + currentTargetLanguage + ')' : '';
+
+    try {
+      const template = buildPdfTemplate(topic + titleSuffix, translatedContent);
+      await generatePdfFromTemplate(
+        template,
+        sanitizeFilename(topic + '_' + (currentTargetLanguage || 'translated')) + '.pdf',
+        btn,
+        defaultLabel
+      );
+      showToast('Translated PDF downloaded successfully!');
+    } catch (err) {
+      showToast(err.message || 'PDF generation failed. Please try again.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = defaultLabel;
+      isDownloading = false;
+    }
+  }
+
+  function sanitizeFilename(str) {
+    return str.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '_').slice(0, 60) || 'document';
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Contact form (demo) ──
+  function submitContact(e) {
+    e.preventDefault();
+    const btn = document.getElementById('contactBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Sending…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+      document.getElementById('contactForm').reset();
+      showToast('Message sent! We\'ll get back to you within 24 hours.');
+    }, 1400);
+  }
+
+  // ── Helpers ──
+  function scrollToGenerator() {
+    document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+  }
+  function scrollToContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Enter key on input ──
+  topicInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateContent();
+  });
+</script>
+</body>
+</html>
